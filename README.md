@@ -1,7 +1,8 @@
 # Task Manager API
 
-API REST desenvolvida em **ASP.NET Core** para gerenciamento de tarefas.
-O projeto demonstra a criação de uma arquitetura organizada utilizando boas práticas de desenvolvimento back-end com **C# e .NET**.
+API REST desenvolvida em **C# com ASP.NET Core** para gerenciamento de tarefas.
+
+Este é um projeto de estudo que criei a partir de um bootcamp da **DIO (Digital Innovation One)** e que revisitei depois para organizar melhor o código e a documentação. A ideia foi praticar, na prática, como estruturar uma API back-end em camadas, separando as responsabilidades de cada parte do projeto.
 
 ## 🚀 Tecnologias utilizadas
 
@@ -9,112 +10,66 @@ O projeto demonstra a criação de uma arquitetura organizada utilizando boas pr
 * ASP.NET Core Web API
 * Entity Framework Core
 * SQL Server / SQLite
-* AutoMapper
-* Swagger
+* AutoMapper (mapeamento entre entidades e DTOs)
+* Swagger (documentação e teste dos endpoints)
 * Injeção de Dependência
-* Arquitetura em camadas (Controller, Service, Repository)
 
----
+## 📁 Estrutura do projeto
 
-## 📁 Estrutura do Projeto
+O projeto segue uma arquitetura em camadas:
 
 ```
 TaskManagerAPI
 │
-├── Controllers
-├── Models
-├── DTOs
-├── Data
-├── Repositories
-│   └── Interfaces
-├── Services
-│   └── Interfaces
-├── Middlewares
-├── Mappings
-├── Enums
-└── Program.cs
+├── Controllers   → recebem as requisições HTTP e retornam as respostas
+├── Services      → concentram as regras de negócio
+├── Repositories  → acesso aos dados (com suas interfaces)
+├── DTOs          → objetos de transferência de dados
+├── Models        → entidades do domínio
+├── Data          → contexto do Entity Framework Core
+└── Middlewares   → tratamento de requisições e exceções
 ```
 
-A estrutura foi organizada seguindo princípios de separação de responsabilidades.
+Essa separação ajuda a manter o código mais organizado e fácil de manter: cada camada tem um papel bem definido, e os DTOs evitam expor as entidades diretamente nas respostas da API.
 
-* **Controllers** → Recebem requisições da API
-* **Services** → Contêm regras de negócio
-* **Repositories** → Comunicação com banco de dados
-* **DTOs** → Transferência de dados entre camadas
-* **Models** → Entidades do banco
-* **Middlewares** → Tratamento global de exceções
+## ▶️ Como executar o projeto
 
----
+Pré-requisito: ter o **.NET SDK** instalado.
 
-## 📌 Funcionalidades
-
-A API permite:
-
-* Criar tarefas
-* Listar todas as tarefas
-* Buscar tarefa por ID
-* Atualizar tarefas
-* Deletar tarefas
-* Filtrar tarefas por status (Concluída ou Pendente)
-
----
-
-## 🧪 Testando a API
-
-Após iniciar o projeto, a API pode ser acessada em:
-
-```
-http://localhost:5261
+```bash
+git clone https://github.com/Karol444/TaskManagerAPI.git
+cd TaskManagerAPI
+dotnet run
 ```
 
-### Swagger
-
-A documentação da API pode ser visualizada em:
+Depois de subir a aplicação, a documentação interativa fica disponível no Swagger:
 
 ```
 http://localhost:5261/swagger
 ```
 
----
+## 🎯 Objetivo do projeto
 
-## ▶️ Executando o projeto
+Praticar conceitos importantes do desenvolvimento back-end com .NET:
 
-Clone o repositório:
+* Arquitetura em camadas (Controller, Service e Repository)
+* Entity Framework Core e acesso a banco de dados
+* DTOs e AutoMapper
+* Middlewares e tratamento de exceções
+* Injeção de dependência
+* Documentação de API com Swagger
 
-```[
-git clone https://github.com/Karol444/TaskManagerAPI
-```
+## 📚 O que eu aprendi
 
-Acesse a pasta do projeto:
-
-```
-cd TaskManagerAPI
-```
-
-Execute a aplicação:
-
-```
-dotnet run
-```
-
----
-
-## 🧠 Objetivo do projeto
-
-Este projeto foi desenvolvido com o objetivo de praticar:
-
-* Desenvolvimento de APIs REST
-* Boas práticas em .NET
-* Organização de arquitetura em camadas
-* Integração com banco de dados
-* Estruturação de projetos para portfólio
-
----
+Com este projeto, aprendi a organizar uma API de forma mais profissional, entendendo o papel de cada camada e como elas se comunicam. Também pratiquei o uso de DTOs para controlar o que a API recebe e devolve, o mapeamento com AutoMapper e a configuração de middlewares para tratar erros de forma centralizada. Revisitar o projeto depois do bootcamp foi importante para enxergar o que podia ser melhorado e deixar o código e a documentação mais claros.
 
 ## 👩‍💻 Autora
 
-Karolina Pereira
-Estudante de Análise e Desenvolvimento de Sistemas
+**Karolina Pereira**
 
-Projeto desenvolvido para fins de aprendizado e portfólio.
+* GitHub: [@Karol444](https://github.com/Karol444)
+* LinkedIn: [karolina-pereira](https://www.linkedin.com/in/karolina-pereira-1662881a9/)
 
+---
+
+*Projeto de estudo desenvolvido durante bootcamp da DIO e revisitado para melhorias de organização e documentação.*
